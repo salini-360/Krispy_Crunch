@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krispy Crunch</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Goldman:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sekuya&display=swap" rel="stylesheet">
+
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+ /* GLOBAL RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            background-color: #F2E8D9;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        section {
+            width: 100%;
+            padding: 60px 20px;
+            overflow: hidden;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            z-index: 1000;
+            background: rgba(242, 232, 217, 0.95); /* Better visibility on scroll */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo img {
+            width: 70px;
+            border-radius: 50%;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            color: #ff6633;
+            font-family: "Lilita One", sans-serif;
+            font-size: 18px;
+        }
+
+        nav ul li a.active,
+        nav ul li a:hover {
+            color: #333;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #ff6633;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('cafeback.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 8vw, 55px);
+            line-height: 1.2;
+        }
+
+        .hero span {
+            color: #E68A5C;
+        }
+
+        .hero p {
+            margin: 15px auto;
+            font-size: clamp(14px, 4vw, 18px);
+            max-width: 600px;
+        }
+
+        /* BUTTON STYLE */
+        .btn {
+            padding: 12px 35px;
+            border: 2px solid white;
+            background: transparent;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: #ff6633;
+            border-color: #ff6633;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(255, 102, 51, 0.4);
+        }
+
+        .time {
+            margin-top: 40px;
+            display: flex;
+            gap: 25px;
+            font-size: 14px;
+            color: white;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .time span {
+            color: #ff6633;
+            font-weight: bold;
+        }
+
+        /* TITLES */
+        .title {
+            text-align: center;
+            font-family: "Oswald", sans-serif;
+            font-weight: 400;
+            font-size: clamp(30px, 5vw, 45px);
+            color: #E68A5C;
+            margin-bottom: 20px;
+	
+			
+        }
+
+        /* ABOUT */
+        .about {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            align-items: center;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .about img {
+            
+            max-width: 100%;
+            border-radius: 20px;
+            
+        }
+
+        .about-text {
+            flex:1;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .about-text h3 {
+		text-align:center;
+            color: #ff6633;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            line-height: 1.6;
+            font-size: 16px;
+        }
+		
+		
+		
+		.stats {
+   /* dark background */
+  color: #fff;
+  padding: 10px 20px;
+  text-align: center;
+  margin-top:20px;
+  
+}
+
+.stats-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.stat-box {
+  flex: 1 1 200px;
+  padding: 20px;
+}
+
+.stat-box i{
+font-size:50px;
+color:black;
+
+}
+.stat-box h2 {
+  font-size: 40px;
+  color: #c59d5f; /* gold accent */
+  margin-bottom: 5px;
+}
+
+.stat-box p {
+  font-size: 16px;
+  letter-spacing: 1px;
+  color:black;
+}
+
+        /* MENU SECTION */
+        .menu-btns {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .menu-btns button {
+            padding: 12px 25px;
+            margin: 5px;
+            border: none;
+            background: #ff6633;
+            color: white;
+            cursor: pointer;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .menu-btns button:hover {
+            background: #e6552a;
+        }
+		
+		#menu{
+text-align:center;
+}
+		/* Buttons */
+button {
+  padding: 12px 20px;
+  margin: 10px;
+  border: none;
+  background:rgb(255, 102, 51);
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+  align-items:center;
+  
+  
+}
+
+button:hover {
+  background:#ff7a00;
+}
+
+button:focus,
+button:active,
+.item:focus,
+.item:active {
+  outline: none;
+  box-shadow: none;
+}
+
+/* FULL SCREEN MENU */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x:hidden;
+  overflow-y:auto;
+  background: #111;
+  display: none;
+  z-index: 1000;
+  overflow-y: auto;
+  padding: 30px 20px;
+  text-align: left;
+  background-color:#F2E8D9;
+}
+
+.popup img{
+width:50px;
+height:50px;
+border-radius:50px;
+}
+
+.popup.active {
+  display: block;
+}
+
+/* Close button */
+.close-btn {
+  font-size:40px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  display: inline-block;
+  padding: 8px 15px;
+  color:black;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  background: #ff7a00;
+  padding: 40px ;
+  
+  border-radius: 12px;
+  color: white;
+  width:50%;
+  
+  
+ 
+  
+ 
+  
+}
+
+/* Image */
+.item img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+ 
+}
+
+/* Text */
+.item span {
+  font-family:'Playfair Display', serif;
+  font-size: 15px;
+  font-weight:600;
+ }
+
+/* EVEN items → reverse */
+.popup .item:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+/* LEFT image → push text to RIGHT */
+.popup .item:nth-child(odd) span {
+  margin-left: auto;
+  text-align: right;
+}
+
+/* RIGHT image → push text to LEFT */
+.popup .item:nth-child(even) span {
+  margin-right: auto;
+  text-align: left;
+}
+
+
+.popup{
+width: 100%;
+  max-width: 100vw;
+overflow-x:hidden;
+}
+
+
+/* Popular Cards */
+.popular-title {
+  margin-top: 40px;
+  font-family: "Sekuya", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Popular Section */
+.popular-container {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+/* Card Design */
+.card {
+margin-top:30px;
+  position: relative;
+  width: 280px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: 0.4s ease;
+}
+
+/* Image */
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* Content */
+.card-content {
+  padding: 15px;
+  text-align: center;
+}
+
+.card-content h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.card-content p {
+  font-size: 14px;
+  color: #666;
+}
+
+.card-content span {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #ff7a00;
+  font-weight: 600;
+}
+
+/* Hover Effect */
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+/* Glow border on hover */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 2px;
+  background: linear-gradient(45deg, #ff7a00, #ffb347);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+
+        /* POPUP MENU */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #F2E8D9;
+            display: none;
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 40px 20px;
+        }
+
+        .popup.active {
+            display: block;
+        }
+
+        .close-btn {
+            font-size: 25px;
+            cursor: pointer;
+            color: #333;
+            position: absolute;
+            top: 20px;
+            left: 0px;
+        }
+
+        .item-container {
+            max-width: 600px;
+            margin: 40px auto 0;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            background: #ff7a00;
+            padding: 10px 20px;
+            margin: 15px 0;
+            border-radius: 50px;
+            color: white;
+            justify-content: space-between;
+			margin-left:auto;
+			margin-right:auto;
+			width:80%;
+        }
+
+        .item img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+        }
+
+        .item span {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* CARDS */
+        .popular-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover { transform: translateY(-10px); }
+
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+
+        .card-content { padding: 20px; text-align: center; }
+
+        /* CONTACT SECTION */
+        .contact-new {
+            background: #0f0f0f;
+            color: white;
+            padding: 80px 20px;
+        }
+
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .contact-left {
+            flex: 1 1 350px;
+            background: linear-gradient(135deg, #ff7a00, #ff5500);
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .contact-right {
+            flex: 1 1 350px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .box {
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 15px;
+        }
+		
+		.box ul{
+		 list-style:none;
+		 padding:15px;
+		}
+		
+		.box a{
+		text-decoration:none;
+		color:white;
+		}
+
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            width: 45px; height: 45px;
+            background: #333;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 10px; color: #fff; text-decoration: none;
+            transition: 0.3s;
+		
+			
+        }
+		
+
+        .social-icons a:hover { background: #ff7a00; transform: translateY(-5px); }
+
+        footer {
+            background: #000;
+            color: #666;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 13px;
+        }
+		.credit a{
+		text-decoration:none;
+		}
+
+/* MOBILE ADJUSTMENTS */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: auto;
+                background: #F2E8D9;
+                flex-direction: column;
+                padding: 40px;
+                transition: 0.4s;
+                text-align: center;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+            }
+
+            
+			nav ul.show {
+  left: 0;
+  z-index: 9999;
+}
+
+            nav ul li { margin: 15px 0; }
+
+            .hero { height: auto; padding: 150px 20px 80px; }
+
+            .about { text-align: center; }
+
+            .contact-left { padding: 25px; }
+
+            .item { padding: 10px 15px; }
+            
+            .item span { font-size: 14px; }
+			
+			.title{
+		font-size:60px;
+			}
+			
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  z-index: 998;
+}
+
+.overlay.show {
+  display: block;
+}
+			/* Menu buttons */
+  #menu button {
+    display: block;
+    width: 80%;
+    margin: 10px auto;
+    font-size: 16px;
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  /* Popup full screen better spacing */
+  .popup {
+    padding: 20px 10px;
+  }
+
+  .popup h2 {
+    font-size: 50px !important;
+    margin-bottom: 20px;
+  }
+
+  /* Menu item card fix */
+  .item {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 15px;
+	width:100%;
+	margin-left:auto;
+	margin-right:auto;
+	margin-top:20px;
+  }
+
+  .item img {
+  
+    width: 80px;
+    height: 80px;
+  }
+
+  .item span {
+ 
+    font-size: 30px;
+	font-family: 'Playfair Display', serif;
+  }
+  
+  button, a, .item {
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+  .close-btn{
+  margin-left:0;
+  width:10px;
+  height:10px;
+  }
+
+/* Popular section spacing */
+  .popular-title {
+    font-size: 26px;
+    margin-top: 30px;
+	text-align:center;
+  }
+
+  .popular-container {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 0 10px;
+	margin-top:30px;
+  }
+
+  .card {
+    width: 100%;
+    border-radius: 16px;
+
+  }
+
+  .card img {
+    height: 300px;
+  }
+
+  .card-content h3 {
+    font-size: 20px;
+  }
+
+  .card-content p {
+    font-size: 16px;
+  }
+
+  .card-content span {
+    font-size: 14px;
+  }
+  
+  
+  .contact-flex {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .contact-left,
+  .contact-right {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .contact-left {
+    padding: 25px;
+    text-align: center;
+    border-radius: 15px;
+  }
+
+  .contact-left h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .contact-left p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .contact-details p {
+    font-size: 13px;
+    margin-top: 10px;
+  }
+
+  .box {
+    padding: 18px;
+    text-align:center;
+  }
+
+  .box h3 {
+    font-size: 18px;
+  }
+
+  .box ul {
+    padding: 0;
+  }
+
+  .box ul li {
+    list-style: none;
+    margin: 8px 0;
+  }
+
+  .box ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+
+        }
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+
+<nav>
+
+<div class="logo"><img src="logocafe.jpeg" style="width:100px;border-radius:50px;"></div>
+    <div class="menu-toggle">
+    <i class="fa-solid fa-bars"></i>
+  </div>
+  <div class="overlay"></div>
+
+  <ul >
+    <li><a href="#home" class="active"><i class="fa-solid fa-house"></i> Home</a></li>
+    <li><a href="#about"><i class="fa-solid fa-user"></i> About</a></li>
+    <li><a href="#menu"><i class="fa-solid fa-utensils"></i> Menu</a></li>
+    <li><a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+  <br><br><br>
+    <h1> Welcome to Krispy Crunch  <br><span> The Perfect Crunch in Every Bite</span></h1>
+    <p> Step in for delicious treats and refreshing drinks crafted to brighten your day.</p>
+    <br><br>
+	<br><button class="btn">View Menu</button>
+	<br>
+	<div class="time">
+                    <div><span style="color=rgb(255, 102, 51);">MON - FRI </span><br>11:00 AM - 10:00 PM</div>
+					<br>
+                    <div><span style="color=rgb(255, 102, 51);">SAT - SUN</span><br>10:00 AM - 11.00 PM</div>
+                </div>
+  </div>
+  
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="title">About Us</h2>
+  <div class="about">
+    <img src="cafeabout.jpeg">
+    <div class="about-text">
+      <h3>
+        Not Just Food. It’s a Feeling.
+      </h3>
+	  <br>
+      <p>
+        &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;It started with a simple idea — to bring the real crunch of Dindigul to every plate. Since 2020, Krispy Crunch has been serving food that’s not just crispy and flavorful, but full of heart.
+<br><br>&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+Tucked in Nehruji Nagar, opposite St. Joseph Hospital, our café is where cravings turn into comfort and quick bites become lasting memories. Every snack is freshly made, every flavor carefully crafted, and every visit meant to feel special.
+<br><br>&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+Whether you’re here for a quick stop or a long catch-up, one thing is guaranteed — the crunch, the taste, and the happiness will keep calling you back.
+	  </p>
+    </div>
+  </div>
+  
+  
+  <section class="stats">
+  <div class="stats-container">
+    
+    <div class="stat-box">
+	<i class="fa-solid fa-ribbon" ></i>
+      <h2>5+</h2>
+      <p>Years of Experience</p>
+    </div>
+
+    <div class="stat-box">
+	<i class="fa-solid fa-users"></i>
+      <h2>5000+</h2>
+      <p>Happy Customers</p>
+    </div>
+
+    <div class="stat-box">
+	<i class="fa-solid fa-ranking-star"></i>
+      <h2>Since 2020</h2>
+      <p>Quality Service</p>
+    </div>
+
+  </div>
+</section>
+  
+  
+</section>
+
+
+
+<!-- MENU -->
+<section id="menu">
+<h2 class="title">Menu</h2>
+
+<button onclick="openMenu('coffee')">Main Course</button>
+<button onclick="openMenu('snacks')">Snacks & Quick Bites</button>
+<button onclick="openMenu('desserts')">Drinks & Desserts</button>
+
+<!-- Coffee -->
+<div id="coffee" class="popup">
+  <div class="close-btn" onclick="closeMenu()"><i class="fa-solid fa-circle-arrow-left"></i></div>
+  <h2 style="font-family: Oswald, sans-serif;
+  font-optical-sizing: auto;
+  font-weight:400;
+  font-style: normal;
+  text-align:center;
+  color: #E68A5C;
+  font-size:50px;
+  margin-top:40px;">Main Course</h2>
+ 
+
+ <div class="item"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=481&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"><span>Pizza</span></div>
+  <div class="item"><img src="https://plus.unsplash.com/premium_photo-1664478288635-b9703a502393?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"><span>Pasta</span></div>
+  <div class="item"><img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?q=80&w=876&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"><span>Shawarma</span></div>
+  <div class="item"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=699&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"><span>Burger</span></div>
+  <div class="item"><img src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"><span>Broasted Chicken</span></div>
+  <div class="item"><img src="https://plus.unsplash.com/premium_photo-1664472757995-3260cd26e477?q=80&w=761&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"><span>Sandwiches</span></div>
+  <div class="item"><img src="https://images.unsplash.com/photo-1666819615040-eff5e52c778a?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"><span>Wraps</span></div>
+  <div class="item"><img src="https://plus.unsplash.com/premium_photo-1661600634073-37f7378d6190?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"><span>Momos</span></div>
+</div>
+
+<!-- Snacks -->
+<div id="snacks" class="popup">
+  <div class="close-btn" onclick="closeMenu()"><i class="fa-solid fa-circle-arrow-left"></i></div>
+  <h2 style="font-family: Oswald, sans-serif;
+  font-optical-sizing: auto;
+  font-weight:400;
+  font-style: normal;
+  text-align:center;
+  color: #E68A5C;
+  font-size:50px;
+  margin-top:40px">Snacks Menu</h2>
+  <div class="item"><img src="https://images.unsplash.com/photo-1613319300832-a105da5bd34e?q=80&w=667&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"><span>Quick Bites</span></div>
+  <div class="item"><img src="https://images.unsplash.com/photo-1634215751955-5bdb12db6c0c?q=80&w=582&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"><span>Waffles</span></div>
+  <div class="item"><img src="https://images.unsplash.com/photo-1627373719412-746f5c1e5363?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"><span>Scoops Ice Cream</span></div>
+</div>
+
+<!-- Desserts -->
+<div id="desserts" class="popup">
+  <div class="close-btn" onclick="closeMenu()"><i class="fa-solid fa-circle-arrow-left"></i></div>
+  <h2 style="font-family: Oswald, sans-serif;
+  font-optical-sizing: auto;
+  font-weight:400;
+  font-style: normal;
+  text-align:center;
+  color: #E68A5C;
+  font-size:50px;
+  margin-top:40px">Desserts Menu</h2>
+  <div class="item"><img src="https://images.unsplash.com/photo-1541745038731-f1c2b5a1a49e?q=80&w=463&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"><span>Mojito</span></div>
+  <div class="item"><img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"><span>Black Milkshake</span></div>
+  <div class="item"><img src="https://images.unsplash.com/photo-1714949134591-d6f2c581b20d?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"><span>Red Velvet</span> </div>
+</div>
+
+<!-- Popular -->
+<h2 class="popular-title">Popular Items</h2>
+
+<div class="popular-container">
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1694853651800-3e9b4aa96a42?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+    <div class="card-content">
+      <h3>Broasted Chicken</h3>
+      <p>Very popular in cafes</p>
+      <span>Crispy + spicy = high demand</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38">
+    <div class="card-content">
+      <h3>Pizza</h3>
+      <p>Universal favorite</p>
+      <span>Perfect for combos & offers</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1541745038731-f1c2b5a1a49e">
+    <div class="card-content">
+      <h3>Mojito / Milkshake</h3>
+      <p>Fresh & trendy drinks</p>
+      <span>Best for chill vibes</span>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-new" id="contact">
+
+  <div class="contact-flex">
+
+    <!-- LEFT SIDE (Highlight Box) -->
+    <div class="contact-left">
+      <h2>IN DINDIGUL</h2>
+      <p>
+        It has become the go-to destination for food lovers in and around Dindigul.
+      </p>
+
+      <div class="contact-details">
+        <p><i class="fa-solid fa-location-dot"></i> No.2, Opp St.Joseph Hospital,<br>Nehruji Nagar, Dindigul - 624001</p>
+        <p><i class="fa-solid fa-phone"></i> +91 8940441155</p>
+        <p><i class="fa-solid fa-envelope"></i> info@krispycrunch.co.in</p>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="contact-right">
+
+      <!-- Quick Links -->
+      <div class="box">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#home">Back</a></li>
+        </ul>
+      </div>
+
+      <!-- Opening Hours -->
+      <!-- SOCIAL BOX -->
+<div class="box social-box">
+  <h3>Connect With Us</h3>
+
+  <div class="social-icons">
+    <a href="https://www.instagram.com/krispycrunch.co.in?igsh=N3E1ZHMwdnNiOTAy"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#"><i class="fa-solid fa-envelope"></i></a>
+  </div>
+
+</div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<footer class="footer-new">
+  <p>© 2025 Krispy Crunch Restaurant. All Rights Reserved.</p>
+  <p class="credit">Designed & Developed by <a href="https://salini-360.github.io/MY_Portfolio/">saliniwebworks</a></p>
+</footer>
+
+<script>
+const toggle = document.querySelector(".menu-toggle");
+const navMenu = document.querySelector("nav ul");
+const overlay = document.querySelector(".overlay");
+
+// OPEN MENU
+toggle.addEventListener("click", () => {
+  navMenu.classList.add("show");
+  overlay.classList.add("show");
+});
+
+// CLOSE MENU FUNCTION
+function closeNavMenu() {
+  navMenu.classList.remove("show");
+  overlay.classList.remove("show");
+}
+
+// CLICK OVERLAY → CLOSE
+overlay.addEventListener("click", closeNavMenu);
+
+// CLICK ANY LINK → CLOSE MENU
+document.querySelectorAll("nav ul li a").forEach(link => {
+  link.addEventListener("click", () => {
+    closeNavMenu();
+  });
+});
+
+// CLICK OUTSIDE MENU → CLOSE (IMPORTANT FIX)
+document.addEventListener("click", (e) => {
+  const isOpen = navMenu.classList.contains("show");
+
+  if (!isOpen) return;
+
+  const clickedInsideMenu = navMenu.contains(e.target);
+  const clickedToggle = toggle.contains(e.target);
+
+  if (!clickedInsideMenu && !clickedToggle) {
+    closeNavMenu();
+  }
+});
+// ACTIVE NAV
+const sections = document.querySelectorAll("section");
+const links = document.querySelectorAll("nav a");
+
+window.addEventListener("scroll", () => {
+  let current = "";
+
+  sections.forEach(sec => {
+    if (scrollY >= sec.offsetTop - 120) {
+      current = sec.id;
+    }
+  });
+
+  links.forEach(link => {
+    link.classList.remove("active");
+    if (link.getAttribute("href") === "#" + current) {
+      link.classList.add("active");
+    }
+  });
+});
+
+// BUTTON SCROLL
+document.querySelector(".btn").onclick = () => {
+  document.querySelector("#menu").scrollIntoView({ behavior: "smooth" });
+};
+function openMenu(category) {
+  document.querySelectorAll(".popup").forEach(p => p.classList.remove("active"));
+
+  const el = document.getElementById(category);
+  if (el) {
+    el.classList.add("active");
+  }
+}
+
+function closeMenu() {
+  document.querySelectorAll(".popup").forEach(p => {
+    p.classList.remove("active");
+  });
+}
+
+
+
+</script>
+
+</body>
+</html>
